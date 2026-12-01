@@ -101,7 +101,7 @@ RUN phpenmod app-default \
 COPY --from=composer/composer:2.10.0 /usr/bin/composer /usr/bin/composer
 
 # Autocompletion
-ADD https://raw.githubusercontent.com/symfony/symfony/refs/heads/8.1/src/Symfony/Component/Console/Resources/completion.bash /tmp/completion.bash
+ADD https://raw.githubusercontent.com/symfony/symfony/refs/heads/8.2/src/Symfony/Component/Console/Resources/completion.bash /tmp/completion.bash
 
 # Composer symfony/console version is too old, and doest not support "API version feature", so we remove it
 # Hey, while we are at it, let's add some more completion
