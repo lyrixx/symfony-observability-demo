@@ -25,7 +25,7 @@ A Docker environment is provided and requires you to have these tools available:
 
 The Docker infrastructure provides:
 
- - nginx + PHP 8.5, running Symfony 8.1 (Bootstrap frontend via AssetMapper, no Node needed)
+ - nginx + PHP 8.5, running Symfony 8.2 (Bootstrap frontend via AssetMapper, no Node needed)
  - PostgreSQL
  - [Vector](https://vector.dev/), collecting every log record and shipping it to:
    - Elasticsearch + Kibana
