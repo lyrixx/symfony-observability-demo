@@ -29,7 +29,7 @@ function create_default_variables(): array
         'project_name' => 'observability',
         'root_domain' => 'observability.test',
         'extra_domains' => [],
-        'php_version' => '8.5',
+        'php_version' => '8.6',
     ];
 }
 
