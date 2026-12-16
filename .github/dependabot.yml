@@ -33,3 +33,20 @@ updates:
                   - '*'
       cooldown:
           default-days: 7
+
+    - package-ecosystem: 'docker'
+      directories:
+          - '/infrastructure/docker/services/php'
+          - '/infrastructure/docker/services/router'
+      schedule:
+          interval: 'monthly'
+      groups:
+          docker:
+              patterns:
+                  - '*'
+          docker-security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+      cooldown:
+          default-days: 7

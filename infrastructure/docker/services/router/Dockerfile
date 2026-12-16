@@ -1,4 +1,4 @@
-FROM traefik:v3.7.1
+FROM traefik:v3.8.2
 
 COPY traefik /etc/traefik
 
