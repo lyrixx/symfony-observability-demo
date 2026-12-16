@@ -51,7 +51,7 @@ migrating once (after a fresh checkout, or after a new migration is added):
 ## Stack
 
 - Symfony app at the repo root (docroot = `public/`)
-- PostgreSQL 16: user/pass/db = `app`/`app`, `DATABASE_URL` already configured
+- PostgreSQL 18: user/pass/db = `app`/`app`, `DATABASE_URL` already configured
 - nginx + php-fpm (service `frontend`), Traefik router, HTTPS on `<root_domain>` (see `castor.php`)
 - Observability stack: Vector collects every log record and fans it out to
   Elasticsearch (+ Kibana), Loki (+ Grafana) and ClickHouse (+ Redash)
