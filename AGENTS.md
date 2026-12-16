@@ -83,9 +83,9 @@ castor builder -- bin/console importmap:require <package>
 Tools run inside the builder.
 
 ```bash
-castor qa:all                                # everything: cs + phpstan + twig-cs + phpunit
+castor qa                                    # everything: cs + phpstan + twig-cs + phpunit
 castor qa:cs [--dry-run]                     # PHP-CS-Fixer (.php-cs-fixer.php)
-castor qa:phpstan [-b]                       # PHPStan level 6 (phpstan.neon)
+castor qa:phpstan [-b] [--fix]               # PHPStan level 6 (phpstan.neon)
 castor qa:twig-cs [--dry-run]                # Twig-CS-Fixer
 castor qa:phpunit                            # PHPUnit (needs the test DB migrated, see above)
 ```
