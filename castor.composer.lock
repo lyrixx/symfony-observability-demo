@@ -92,7 +92,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-07T23:05:13+00:00"
+            "time": "2026-11-07T23:05:13+00:00",
+            "published-time": "2026-11-07T23:07:15+00:00"
         },
         {
             "name": "psr/clock",
@@ -140,7 +141,8 @@
                 "issues": "https://github.com/php-fig/clock/issues",
                 "source": "https://github.com/php-fig/clock/tree/1.0.0"
             },
-            "time": "2022-11-25T14:36:26+00:00"
+            "time": "2022-11-25T14:36:26+00:00",
+            "published-time": "2022-11-25T14:59:22+00:00"
         },
         {
             "name": "psr/log",
@@ -154,7 +156,7 @@
         },
         {
             "name": "symfony/console",
-            "version": "v8.1.10",
+            "version": "v8.2.1",
             "type": "metapackage",
             "extra": {
                 "castor": {
@@ -164,7 +166,7 @@
         },
         {
             "name": "symfony/process",
-            "version": "v8.1.10",
+            "version": "v8.2.1",
             "type": "metapackage",
             "extra": {
                 "castor": {
@@ -181,5 +183,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

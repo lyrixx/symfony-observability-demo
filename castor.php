@@ -14,7 +14,9 @@ use function docker\generate_certificates;
 use function docker\up;
 use function provision\provision;
 
-guard_min_version('1.5.0');
+defined('CASTOR_USE_CHDIR') || define('CASTOR_USE_CHDIR', true);
+
+guard_min_version('1.9.0');
 
 import(__DIR__ . '/.castor');
 
@@ -27,7 +29,7 @@ function create_default_variables(): array
         'project_name' => 'observability',
         'root_domain' => 'observability.test',
         'extra_domains' => [],
-        'php_version' => '8.5',
+        'php_version' => '8.6',
     ];
 }
 

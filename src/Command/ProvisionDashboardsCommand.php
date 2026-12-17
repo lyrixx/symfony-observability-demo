@@ -7,6 +7,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -47,21 +48,24 @@ class ProvisionDashboardsCommand extends Command
         return Command::SUCCESS;
     }
 
-    private function waitUntilReady(string $url, int $attempts = 30): void
+    private function waitUntilReady(string $url, int $attempts = 120): void
     {
+        $previous = null;
+
         for ($i = 1; $i <= $attempts; ++$i) {
             try {
-                $this->request('GET', $url)->getStatusCode();
-
-                return;
-            } catch (\Throwable $e) {
-                if ($i === $attempts) {
-                    throw $e;
+                // Kibana answers 503 while it boots
+                if ($this->request('GET', $url)->getStatusCode() < 500) {
+                    return;
                 }
-
-                usleep(500_000);
+            } catch (TransportExceptionInterface $e) {
+                $previous = $e;
             }
+
+            sleep(1);
         }
+
+        throw new \RuntimeException(\sprintf('"%s" is not ready after %d attempts.', $url, $attempts), previous: $previous);
     }
 
     /**
